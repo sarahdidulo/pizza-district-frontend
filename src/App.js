@@ -1,4 +1,4 @@
-import React, {Fragment, useState, useEffect} from 'react';
+import React, {useState, useEffect} from 'react';
 
 import {
 	BrowserRouter,
@@ -7,8 +7,8 @@ import {
 } from 'react-router-dom';
 
 import './Style.css';
-import Component1 from './components/Component1';
-import Component2 from './components/Component2';
+// import Component1 from './components/Component1';
+// import Component2 from './components/Component2';
 import Register from './pages/Register';
 import Login from './pages/Login';
 import Home from './pages/Home';
@@ -19,7 +19,7 @@ import AddProduct from './pages/AddProduct';
 // import Users from './pages/Users';
 import AppNav from './components/AppNav';
 
-import {Redirect} from 'react-router-dom';
+// import {Redirect} from 'react-router-dom';
 
 import UserContext from './UserContext';
 
