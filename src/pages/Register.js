@@ -65,7 +65,7 @@ export default function Register(e){
 						// console.log(result); //if return is true then use is successfully registered.
 						if(result == true){
 							swal("","You successfully registered!","success");	
-							history.push("/login");
+							history.push("/");
 						} else {
 							swal("Not registered, please try again.");
 						}

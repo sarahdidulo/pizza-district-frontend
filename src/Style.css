@@ -136,8 +136,9 @@
 	height: 50px;
 	margin-bottom: 10px;
 }
+
 .adminpage-title{
-	margin-top: 8%;
+	margin-top: 18%;
 }
 
 .product .editBtn{
@@ -298,7 +299,7 @@ Nav .link{
 }*/
 
 .userView-title{
-	margin-top: 10%;
+	margin-top: 18%;
 }
 
 .badge{
@@ -406,6 +407,14 @@ footer .iconsRef{
 
 	.register-brand{
 		margin-top: 15%;
+	}
+
+	.adminpage-title{
+		margin-top: 8%;
+	}
+
+	.userView-title{
+		margin-top: 10%;
 	}
 	
 }
