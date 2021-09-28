@@ -62,7 +62,7 @@ export default function Profile(){
 	let orderList = orderHistory.map((order)=>{
 		let productList;
 		return(
-			<table className="table table-responsive">
+			<table className="table table-responsive-sm w-100">
 				<thead>
 					<tr>
 					<td><strong>Order ID: {order._id}</strong></td>
