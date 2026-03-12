@@ -7,8 +7,6 @@ import {
 } from 'react-router-dom';
 
 import './Style.css';
-// import Component1 from './components/Component1';
-// import Component2 from './components/Component2';
 import Register from './pages/Register';
 import Login from './pages/Login';
 import Home from './pages/Home';
@@ -16,17 +14,10 @@ import Products from './pages/Products';
 import Cart from './pages/Cart';
 import Profile from './pages/Profile';
 import AddProduct from './pages/AddProduct';
-// import Users from './pages/Users';
-import AppNav from './components/AppNav';
-
-// import {Redirect} from 'react-router-dom';
-
+import AppNav from './components/AppNav';o
 import UserContext from './UserContext';
 
 export default function App(){
-
-	// const [count, setCount] = useState(0);
-	// console.log("app here")
 
 	let token = localStorage.getItem('token');
 	const [user, setUser] = useState({
@@ -35,12 +26,7 @@ export default function App(){
 							});
 	const [countItems, setCountItems] = useState(0);
 	
-
-	// const unsetUser = () => {
-	// 	return true;
-	// }
-
-	const checker = () =>{
+	const checker = () => {
 		if(token != null && user.id == null){ //fetch for the first time if user was able to login (token was generated). This will set the user (UserContext) with the logged in user's details
 
 			fetch("https://serene-dawn-74407.herokuapp.com/api/users/get-profile",{
@@ -58,7 +44,6 @@ export default function App(){
 						lastName: result.lastName
 					});
 
-					// getCount();
 				})
 		} 
 
@@ -106,9 +91,7 @@ export default function App(){
 		<UserContext.Provider value = {{user, setUser, countItems, setCountItems}}>
 			<BrowserRouter>
 				<AppNav/>
-				<Switch>	
-					{/*<Route exact path = "/com1" component={Component1}/>
-					<Route exact path= "/com2" component={Component2}/>*/}
+				<Switch>		
 					<Route exact path="/home" component={Home}/>
 					<Route exact path="/products" component={Products}/>
 					<Route exact path="/register" component={Register}/>
@@ -116,8 +99,6 @@ export default function App(){
 					<Route exact path="/cart" component={Cart}/>
 					<Route exact path="/profile" component={Profile}/>
 					<Route exact path="/add-product" component={AddProduct}/>
-					{/*<Route exact path="/users" component={Users}/>
-*/}					{/*<Route exact path="/logout" component={Logout}/>*/}
 				</Switch>
 			</BrowserRouter>
 		</UserContext.Provider>

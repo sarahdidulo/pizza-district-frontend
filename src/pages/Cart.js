@@ -38,7 +38,6 @@ const onlinePayment = (e, id) => {
 		.then(result=>{
 			console.log(result);
 			if(result==true){
-				//alert(`Order is successfully paid`);
 				setCountItems(0);
 				swal("Thank you for choosing our products! :-)", {
 				  icon: "success",
@@ -55,57 +54,52 @@ const onlinePayment = (e, id) => {
 	    
 	  } else {
 	    swal("Order is not paid yet");
-	    // window.location.replace('./currentOrder.html');
 	  }
 	});
 
 }
 
+const getCart = () => {
+	fetch("https://serene-dawn-74407.herokuapp.com/api/orders/current-order", {
+		method: "GET",
+		headers: {
+			"Authorization" : `Bearer ${token}`,
+			"Content-Type" : "application/json"
+		}
+	}).then(result=>result.json())
+	.then((result)=>{
+		
+		console.log("result", result);
+		setCartTotal(result.totalAmount);
+		setCartId(result._id);
+		if(result != false){
+			currentCart = result.products.map((element)=>{
 
+				return element;
+			})
 
-	const getCart = () => {
-		fetch("https://serene-dawn-74407.herokuapp.com/api/orders/current-order", {
-			method: "GET",
-			headers: {
-				"Authorization" : `Bearer ${token}`,
-				"Content-Type" : "application/json"
-			}
-		}).then(result=>result.json())
-		.then((result)=>{
-			
-			console.log("result", result);
-			setCartTotal(result.totalAmount);
-			setCartId(result._id);
-			if(result != false){
-				currentCart = result.products.map((element)=>{
+			setCartProducts(currentCart);
+		} 
+		
+	})
+}
 
-					return element;
-				})
+useEffect(()=>{
+	getCart();
+}, [])
 
-				setCartProducts(currentCart);
-			} 
-			
-		})
-	}
-	
-	useEffect(()=>{
-		getCart();
-	}, [])
+console.log("current cart", cartProducts);
 
-	console.log("current cart", cartProducts);
-
-
-	
-		let cartItems = cartProducts.map((element)=>{
-			return(
-				<tr>	
-					<td>{element.name}</td>
-					<td>Php {element.price}</td>
-					<td>{element.quantity}</td>
-					<td>Php {element.subtotal}</td>
-				</tr>
-			)
-		})
+let cartItems = cartProducts.map((element)=>{
+	return(
+		<tr>	
+			<td>{element.name}</td>
+			<td>Php {element.price}</td>
+			<td>{element.quantity}</td>
+			<td>Php {element.subtotal}</td>
+		</tr>
+	)
+})
 	
 	return(
 		<Container fluid>

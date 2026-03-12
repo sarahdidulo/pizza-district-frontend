@@ -51,10 +51,8 @@ const addProduct = (e) => {
 		if(result == true){
 			swal("","Product was successfully created","success");
 			history.push('/products');
-			// handleCloseAdd();
-			// fetchAllProducts();
 		} else {
-			swal("Product was not added - kindly try again.")
+			swal("Product was not added. Kindly try again.")
 		}
 	})
 }
@@ -68,30 +66,30 @@ const addProduct = (e) => {
 							<h1>Add a Product</h1>
 							<img src="images/pizza-icon.png"/>
 						</div>
-					    	<Form onSubmit={(e)=>{addProduct(e)}} > 
-						    	<Form.Group className="mb-3" controlId="formBasicEmail">
-						    	  <Form.Label>Name:</Form.Label>
-						    	  <Form.Control className="rounded-0" type="text" onChange={(e)=>{setName(e.target.value)}}/>
-						    	</Form.Group>
+						<Form onSubmit={(e)=>{addProduct(e)}} > 
+							<Form.Group className="mb-3" controlId="formBasicEmail">
+								<Form.Label>Name:</Form.Label>
+								<Form.Control className="rounded-0" type="text" onChange={(e)=>{setName(e.target.value)}}/>
+							</Form.Group>
 
-						    	<Form.Group className="mb-3" controlId="formBasicEmail">
-						    	  <Form.Label>Description:</Form.Label>
-						    	  <Form.Control className="rounded-0" type="text" onChange={(e)=>{setDescription(e.target.value)}}/>
-						    	</Form.Group>
+							<Form.Group className="mb-3" controlId="formBasicEmail">
+								<Form.Label>Description:</Form.Label>
+								<Form.Control className="rounded-0" type="text" onChange={(e)=>{setDescription(e.target.value)}}/>
+							</Form.Group>
 
-						    	<Form.Group className="mb-3" controlId="formBasicEmail">
-						    	  <Form.Label>Price: </Form.Label>
-						    	  <Form.Control className="rounded-0" type="number" onChange={(e)=>{setPrice(e.target.value)}}/>
-						    	</Form.Group>
+							<Form.Group className="mb-3" controlId="formBasicEmail">
+								<Form.Label>Price: </Form.Label>
+								<Form.Control className="rounded-0" type="number" onChange={(e)=>{setPrice(e.target.value)}}/>
+							</Form.Group>
 
-						    	<Form.Group className="mb-3" controlId="formBasicEmail">
-						    	  <Form.Label>Image URL:</Form.Label>
-						    	  <Form.Control className="rounded-0" type="text" onChange={(e)=>{setImgURL(e.target.value)}}/>
-						    	</Form.Group>
-						    	<Button className="rounded-0" variant="dark" type="submit">
-						    	  Save Changes
-						    	</Button>
-						    </Form>
+							<Form.Group className="mb-3" controlId="formBasicEmail">
+								<Form.Label>Image URL:</Form.Label>
+								<Form.Control className="rounded-0" type="text" onChange={(e)=>{setImgURL(e.target.value)}}/>
+							</Form.Group>
+							<Button className="rounded-0" variant="dark" type="submit">
+								Save Changes
+							</Button>
+						</Form>
 				    </div>
 			    </div>
 		    </div>

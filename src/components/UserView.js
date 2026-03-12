@@ -10,12 +10,8 @@ export default function UserView(){
 
 let [products, setProducts] = useState([]);
 let token = localStorage.getItem('token');
-// const [countItems, setCountItems] = useState(0);
 const {user, setUser} = useContext(UserContext);
 const {countItems, setCountItems} = useContext(UserContext);
-// const {getCount} = props;
-// let [qty, setQty] = useState('');
-// let qty = [];
 
 	let fetchAllProducts = () => {
 		fetch("https://serene-dawn-74407.herokuapp.com/api/products", {
@@ -27,26 +23,18 @@ const {countItems, setCountItems} = useContext(UserContext);
 		}).then(result=>result.json())
 		.then(result=>{
 
-
 			let productsArr = result.map((product)=> {
 
 				return product;
 
 			});
 
-			// console.log("result", result);
 			setProducts(productsArr);
 			console.log("fetched products", products);
 
 	})
 
 	}
-
-	// let setQuantity = (id, qty) =>{
-	// 	let arrProd = [];
-	// 	arrProd.filter((element)=> )
-	// 	arr.push({id: id, quantity: qty});
-	// }
 
 	const addToCart = (e, id, qty) => {
 		console.log("value of qty", qty);
@@ -122,46 +110,36 @@ const {countItems, setCountItems} = useContext(UserContext);
 
 	}, []);
 
-	// console.log("value of counItems", countItems);
-
-
 	let mappedProducts = products.map((element)=>{
 		return (
-		
-		// {<h1>{element.name}</h1>}
 
 		<div className = "product d-inline-block p-4">
-		<Card className="pizzaCard" style={{ width: '18rem' }} >
+			<Card className="pizzaCard" style={{width:'18rem'}} >
 		<div className="pizzaPic">
-		  <Card.Img variant="top" src={element.imgURL} />
-		 </div>
-		 {/*{(element._id == {editId}) ? (console.log("inside product html"), setDisplayBlockVal('inline-block'), setDisplayCardBlockVal('none')) : null
-		 }*/}
-		  <Card.Body className="text-left d-inline-block">
-		    <Card.Title className="cardTitle m-0" key = {element._id}>{element.name}</Card.Title>
-	      <Card.Text className="cardText d-flex m-0">
-		      <p className="desc">{element.description}</p>
-		      
-		    <div className="price text-right">
-		      <p>Php {element.price}</p>
-		     </div>
-		    </Card.Text>
-		    
-		   		{(user.id != null) ?
-		   		<div className="cart-add text-center d-flex justify-content-center">
-				    <Button className = "btn mr-auto rounded-0" variant="dark" elementId = {element._id} onClick={(e)=>{addToCart(e, element._id, document.getElementById(element._id).value)}}>Add to Cart</Button>
-				    <p className="qty mr-2 p-0 d-block align-self-end">Qty:</p><input className="form-control text-center" id = {element._id} type="number" placeholder="0" min="0"/>
-		  	    </div>
-			    : null
+		 	<Card.Img variant="top" src={element.imgURL} />
+		</div>
+			<Card.Body className="text-left d-inline-block">
+			<Card.Title className="cardTitle m-0" key = {element._id}>{element.name}</Card.Title>
+			<Card.Text className="cardText d-flex m-0">
+				<p className="desc">{element.description}</p>
+				
+			<div className="price text-right">
+				<p>Php {element.price}</p>
+				</div>	
+			</Card.Text>
+			
+				{(user.id != null) ?
+				<div className="cart-add text-center d-flex justify-content-center">
+					<Button className = "btn mr-auto rounded-0" variant="dark" elementId = {element._id} onClick={(e)=>{addToCart(e, element._id, document.getElementById(element._id).value)}}>Add to Cart</Button>
+					<p className="qty mr-2 p-0 d-block align-self-end">Qty:</p><input className="form-control text-center" id = {element._id} type="number" placeholder="0" min="0"/>
+				</div>
+				: null
 				}
-			    
-		  </Card.Body>
+				
+			</Card.Body>
 		</Card>  
-		  	
-		
+	
 		</div> //end of mapping html
-
-
 		) 
 	});
 
