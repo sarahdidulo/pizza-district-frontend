@@ -10,6 +10,7 @@ import swal from 'sweetalert';
 
 export default function Cart(){
 
+const prod_url = process.env.PROD_URL;
 let token = localStorage.getItem('token');
 let [cartProducts, setCartProducts] = useState([]);
 let [cartTotal, setCartTotal] = useState('');
@@ -29,7 +30,7 @@ const onlinePayment = (e, id) => {
 	})
 	.then((willDelete) => {
 	  if (willDelete) {
-	  	fetch(`https://serene-dawn-74407.herokuapp.com/api/orders/${id}/checkout`, {
+	  	fetch(`${prod_url}/api/orders/${id}/checkout`, {
 			method: "PUT",
 			headers: {
 				"Authorization": `Bearer ${token}`,
@@ -60,7 +61,7 @@ const onlinePayment = (e, id) => {
 }
 
 const getCart = () => {
-	fetch("https://serene-dawn-74407.herokuapp.com/api/orders/current-order", {
+	fetch(`${prod_url}/api/orders/current-order`, {
 		method: "GET",
 		headers: {
 			"Authorization" : `Bearer ${token}`,

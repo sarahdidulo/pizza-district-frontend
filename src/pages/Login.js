@@ -14,6 +14,7 @@ import swal from 'sweetalert';
 
 export default function Login(){
 
+	const prod_url = process.env.PROD_URL;
 	const [email, setEmail] = useState('');
 	const [password, setPassword] = useState('');
 	const {user, setUser} = useContext(UserContext);
@@ -30,7 +31,7 @@ export default function Login(){
 
 		e.preventDefault();
 
-		fetch("https://serene-dawn-74407.herokuapp.com/api/users/login", {
+		fetch(`${prod_url}/api/users/login`, {
 			method: "POST",
 			headers: {
 				"Content-Type" : "application/json"
@@ -48,7 +49,7 @@ export default function Login(){
 
 				let token = localStorage.getItem('token');
 
-				fetch("https://serene-dawn-74407.herokuapp.com/api/users/get-profile", {
+				fetch(`${prod_url}/api/users/get-profile`, {
 					method: "GET",
 					headers: {
 						"Authorization" : `Bearer ${token}`,

@@ -19,6 +19,7 @@ import UserContext from './UserContext';
 
 export default function App(){
 
+	const prod_url = process.env.PROD_URL;
 	let token = localStorage.getItem('token');
 	const [user, setUser] = useState({
 								id: null,
@@ -29,7 +30,7 @@ export default function App(){
 	const checker = () => {
 		if(token != null && user.id == null){ //fetch for the first time if user was able to login (token was generated). This will set the user (UserContext) with the logged in user's details
 
-			fetch("https://serene-dawn-74407.herokuapp.com/api/users/get-profile",{
+			fetch(`${prod_url}/api/users/get-profile`,{
 				method: "GET",
 				headers: {
 					"Authorization" : `Bearer ${token}`,
@@ -59,7 +60,7 @@ export default function App(){
 
 		if(token != null){
 
-			fetch("https://serene-dawn-74407.herokuapp.com/api/orders/current-order", {
+			fetch(`${prod_url}/api/orders/current-order`, {
 				method: "GET",
 				headers: {
 					"Authorization": `Bearer ${token}`,

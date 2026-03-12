@@ -4,6 +4,7 @@ import swal from 'sweetalert';
 
 export default function AdminView(){
 
+	const prod_url = process.env.PROD_URL;
 	let [products, setProducts] = useState([]);
 	let token = localStorage.getItem('token');
 
@@ -27,7 +28,7 @@ export default function AdminView(){
 	// const handleShow = (id) => {setModalProd(id);};
 
 	let fetchAllProducts = () => {
-		fetch("https://serene-dawn-74407.herokuapp.com/api/products/all-products", {
+		fetch(`${prod_url}/api/products/all-products`, {
 			method: "GET",
 			headers: {
 				"Authorization" : `Bearer ${token}`,
@@ -52,7 +53,7 @@ export default function AdminView(){
 
 	const archiveProduct = (id) => {
 		console.log(id);
-		fetch(`https://serene-dawn-74407.herokuapp.com/api/products/${id}/archive`, {
+		fetch(`${prod_url}/api/products/${id}/archive`, {
 				method: "PUT",
 				headers: {
 					"Authorization": `Bearer ${token}`,
@@ -84,7 +85,7 @@ export default function AdminView(){
 
 	const unarchiveProduct = (id) => {
 
-		fetch(`https://serene-dawn-74407.herokuapp.com/api/products/${id}/unarchive`, {
+		fetch(`${prod_url}/api/products/${id}/unarchive`, {
 				method: "PUT",
 				headers: {
 					"Authorization": `Bearer ${token}`,
@@ -102,7 +103,7 @@ export default function AdminView(){
 	}
 
 	const editProduct = (e, id) => {
-		fetch(`https://serene-dawn-74407.herokuapp.com/api/products/${id}/edit`, {
+		fetch(`${prod_url}/api/products/${id}/edit`, {
 			method: "PUT",
 			headers: {
 				"Authorization": `Bearer ${token}`,
@@ -141,7 +142,7 @@ export default function AdminView(){
 	}
 
 	const deleteProduct = (id) => {
-		fetch(`https://serene-dawn-74407.herokuapp.com/api/products/${id}/delete`, {
+		fetch(`${prod_url}/api/products/${id}/delete`, {
 			method: "DELETE",
 			headers: {
 				"Authorization" : `Bearer ${token}`,
@@ -172,7 +173,7 @@ export default function AdminView(){
 
 	const addProduct = (e) => {
 		e.preventDefault();
-		fetch("https://serene-dawn-74407.herokuapp.com/api/products/create-product", {
+		fetch(`${prod_url}/api/products/create-product`, {
 			method: "POST",
 			headers: {
 				"Authorization": `Bearer ${token}`,
@@ -203,7 +204,7 @@ export default function AdminView(){
 
 	const showModal = (id) => {
 		console.log("inside showModal");
-		fetch(`https://serene-dawn-74407.herokuapp.com/api/products/${id}`, {
+		fetch(`${prod_url}/api/products/${id}`, {
 			method: "GET",
 			headers: {
 				"Authorization" : `Bearer ${token}`,

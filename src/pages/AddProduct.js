@@ -11,6 +11,7 @@ import swal from 'sweetalert';
 
 export default function AddProduct(){
 
+const prod_url = process.env.PROD_URL;
 let history = useHistory();
 let token = localStorage.getItem('token');
 
@@ -33,7 +34,7 @@ if(user.isAdmin == "false"){
 
 const addProduct = (e) => {
 	e.preventDefault();
-	fetch("https://serene-dawn-74407.herokuapp.com/api/products/create-product", {
+	fetch(`${prod_url}/api/products/create-product`, {
 		method: "POST",
 		headers: {
 			"Authorization": `Bearer ${token}`,

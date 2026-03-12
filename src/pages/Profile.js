@@ -9,6 +9,7 @@ import swal from 'sweetalert';
 
 export default function Profile(){
 
+	const prod_url = process.env.PROD_URL;
 	const {user, setUser} = useContext(UserContext);
 	let token = localStorage.getItem('token');
 	const [orderHistory, setOrderHistory] = useState([]);
@@ -21,7 +22,7 @@ export default function Profile(){
 	
 
 	const getOrderHistory = () => {
-		fetch("https://serene-dawn-74407.herokuapp.com/api/orders/order-history", {
+		fetch(`${prod_url}/api/orders/order-history`, {
 			method: "GET",
 			headers: {
 				"Authorization" : `Bearer ${token}`,

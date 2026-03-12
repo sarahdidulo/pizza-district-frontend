@@ -8,13 +8,14 @@ import swal from 'sweetalert';
 
 export default function UserView(){
 
+const prod_url = process.env.PROD_URL;
 let [products, setProducts] = useState([]);
 let token = localStorage.getItem('token');
 const {user, setUser} = useContext(UserContext);
 const {countItems, setCountItems} = useContext(UserContext);
 
 	let fetchAllProducts = () => {
-		fetch("https://serene-dawn-74407.herokuapp.com/api/products", {
+		fetch(`${prod_url}/api/products`, {
 			method: "GET",
 			headers: {
 				"Authorization" : `Bearer ${token}`,
@@ -40,7 +41,7 @@ const {countItems, setCountItems} = useContext(UserContext);
 		console.log("value of qty", qty);
 		console.log("value of id", id);
 		e.preventDefault();
-		fetch(`https://serene-dawn-74407.herokuapp.com/api/orders/${id}/add-to-cart`, {
+		fetch(`${prod_url}/api/orders/${id}/add-to-cart`, {
 			method: "POST",
 			headers: {
 				"Authorization" : `Bearer ${token}`,
@@ -61,7 +62,7 @@ const {countItems, setCountItems} = useContext(UserContext);
 
 	const getCount = () => {
 
-		fetch("https://serene-dawn-74407.herokuapp.com/api/users/get-profile",{
+		fetch(`${prod_url}/api/users/get-profile`,{
 			method: "GET",
 			headers: {
 				"Authorization" : `Bearer ${token}`,
@@ -78,7 +79,7 @@ const {countItems, setCountItems} = useContext(UserContext);
 
 		if(token != null && user.id != null){
 
-			fetch("https://serene-dawn-74407.herokuapp.com/api/orders/current-order", {
+			fetch(`${prod_url}/api/orders/current-order`, {
 				method: "GET",
 				headers: {
 					"Authorization": `Bearer ${token}`,

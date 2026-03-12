@@ -14,6 +14,7 @@ import swal from 'sweetalert';
 
 export default function Register(e){
 
+	const prod_url = process.env.PROD_URL;
 	const [firstName, setFirstName] = useState('');
 	const [lastName, setLastName] = useState('');
 	const [mobileNo, setMobileNo] = useState('');
@@ -36,7 +37,7 @@ export default function Register(e){
 			swal("Please re-enter again your password");
 		} else {
 
-			fetch("https://serene-dawn-74407.herokuapp.com/api/users/check-email", {
+			fetch(`${prod_url}/api/users/check-email`, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json"
@@ -48,7 +49,7 @@ export default function Register(e){
 			.then(result=>{
 				if(result == false){ //email is unique and can be used to register
 
-					fetch("https://serene-dawn-74407.herokuapp.com/api/users/register", {
+					fetch(`${prod_url}/api/users/register`, {
 						method: "POST",
 						headers: {
 							"Content-Type" : "application/json"
